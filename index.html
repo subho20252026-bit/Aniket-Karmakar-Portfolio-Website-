@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aniket Karmakar — Digital Journal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --paper:#f2f0e8;
+    --ink:#101010;
+    --gray:#747474;
+    --red:#ff3b30;
+    --line:rgba(16,16,16,.16);
+    --dark:#111;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Inter, sans-serif;
+    overflow-x:hidden;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:var(--dark);
+    color:white;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.8s;
+}
+
+.loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-inner{
+    width:80%;
+    max-width:500px;
+}
+
+.loader-top{
+    display:flex;
+    justify-content:space-between;
+    font-family:"DM Mono";
+    font-size:11px;
+    margin-bottom:20px;
+}
+
+.loader-line{
+    width:100%;
+    height:2px;
+    background:#333;
+    overflow:hidden;
+}
+
+.loader-bar{
+    width:0%;
+    height:100%;
+    background:var(--red);
+    animation:load 2s forwards;
+}
+
+@keyframes load{
+    to{width:100%}
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav{
+    height:82px;
+    padding:0 5%;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    background:rgba(242,240,232,.92);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+
+.brand{
+    font-family:"DM Mono";
+    font-size:12px;
+    font-weight:500;
+}
+
+.brand span{
+    color:var(--red);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--ink);
+    font-family:"DM Mono";
+    font-size:10px;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    bottom:-7px;
+    left:0;
+    width:0;
+    height:1px;
+    background:var(--red);
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-status{
+    font-family:"DM Mono";
+    font-size:10px;
+}
+
+.dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:var(--red);
+    border-radius:50%;
+    margin-right:6px;
+    animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.2}
+}
+
+.menu{
+    display:none;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* =========================
+   TICKER
+========================= */
+
+.ticker{
+    height:38px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    white-space:nowrap;
+}
+
+.ticker-track{
+    display:flex;
+    animation:ticker 28s linear infinite;
+}
+
+.ticker-item{
+    font-family:"DM Mono";
+    font-size:10px;
+    margin-right:45px;
+}
+
+.ticker-item b{
+    color:var(--red);
+}
+
+@keyframes ticker{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:calc(100vh - 120px);
+    padding:65px 5%;
+    display:grid;
+    grid-template-columns:1.25fr .75fr;
+    gap:50px;
+    border-bottom:1px solid var(--line);
+}
+
+.hero-left{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.issue{
+    font-family:"DM Mono";
+    font-size:10px;
+    color:var(--gray);
+}
+
+.hero-title{
+    margin-top:70px;
+}
+
+.hero-title .small{
+    font-family:"DM Mono";
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.hero-title h1{
+    font-size:clamp(70px,11vw,170px);
+    line-height:.79;
+    letter-spacing:-10px;
+    font-weight:900;
+    margin-top:20px;
+}
+
+.hero-title h1 em{
+    font-family:"Playfair Display";
+    font-weight:600;
+    color:var(--red);
+    letter-spacing:-8px;
+}
+
+.hero-bottom{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-top:70px;
+}
+
+.hero-description{
+    font-size:14px;
+    line-height:1.8;
+    max-width:470px;
+}
+
+.hero-meta{
+    font-family:"DM Mono";
+    font-size:10px;
+    line-height:2;
+    color:#555;
+}
+
+/* HERO RIGHT */
+
+.hero-right{
+    border-left:1px solid var(--line);
+    padding-left:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.profile-art{
+    min-height:480px;
+    position:relative;
+    background:#151515;
+    overflow:hidden;
+}
+
+.profile-art::before{
+    content:"AK";
+    position:absolute;
+    font-size:230px;
+    font-weight:900;
+    color:#272727;
+    right:-30px;
+    bottom:-25px;
+    letter-spacing:-20px;
+}
+
+.profile-art::after{
+    content:"ENGLISH / AI / WEB";
+    position:absolute;
+    left:25px;
+    top:25px;
+    color:#aaa;
+    font-family:"DM Mono";
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.art-circle{
+    position:absolute;
+    width:260px;
+    height:260px;
+    border:1px solid #555;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.art-circle::before,
+.art-circle::after{
+    content:"";
+    position:absolute;
+    border:1px solid #555;
+    border-radius:50%;
+}
+
+.art-circle::before{
+    inset:35px;
+}
+
+.art-circle::after{
+    inset:70px;
+}
+
+.art-cross{
+    position:absolute;
+    width:100%;
+    height:1px;
+    background:#555;
+    top:50%;
+}
+
+.art-cross2{
+    position:absolute;
+    width:1px;
+    height:100%;
+    background:#555;
+    left:50%;
+}
+
+.art-number{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    font-size:80px;
+    color:white;
+    font-weight:900;
+}
+
+.hero-side-info{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.hero-side-info small{
+    display:block;
+    font-family:"DM Mono";
+    color:#777;
+    font-size:9px;
+    margin-bottom:7px;
+}
+
+.hero-side-info b{
+    font-size:12px;
+}
+
+/* =========================
+   SECTION COMMON
+========================= */
+
+section{
+    padding:120px 5%;
+}
+
+.section-label{
+    font-family:"DM Mono";
+    font-size:10px;
+    color:var(--red);
+    margin-bottom:20px;
+}
+
+.section-heading{
+    font-size:clamp(45px,7vw,100px);
+    line-height:.85;
+    letter-spacing:-6px;
+    font-weight:900;
+}
+
+.section-heading em{
+    font-family:"Playfair Display";
+    font-weight:600;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    display:grid;
+    grid-template-columns:.4fr 1.6fr;
+    gap:70px;
+    border-bottom:1px solid var(--line);
+}
+
+.about-content{
+    border-left:1px solid var(--line);
+    padding-left:50px;
+}
+
+.about-intro{
+    font-family:"Playfair Display";
+    font-size:clamp(30px,4vw,52px);
+    line-height:1.15;
+    max-width:850px;
+}
+
+.about-intro span{
+    color:var(--red);
+}
+
+.about-text{
+    margin-top:35px;
+    max-width:700px;
+    color:#555;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.info-table{
+    margin-top:60px;
+    border-top:1px solid var(--line);
+}
+
+.info-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+}
+
+.info-row span:first-child{
+    font-family:"DM Mono";
+    color:#777;
+    font-size:10px;
+}
+
+/* =========================
+   LEARNING
+========================= */
+
+.learning{
+    background:#111;
+    color:white;
+}
+
+.learning .section-label{
+    color:#ff6259;
+}
+
+.learning-grid{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #444;
+    border-left:1px solid #444;
+}
+
+.learning-card{
+    min-height:300px;
+    padding:30px;
+    border-right:1px solid #444;
+    border-bottom:1px solid #444;
+    position:relative;
+    transition:.4s;
+}
+
+.learning-card:hover{
+    background:#1b1b1b;
+}
+
+.learning-number{
+    font-family:"DM Mono";
+    color:#777;
+    font-size:10px;
+}
+
+.learning-card h3{
+    margin-top:80px;
+    font-size:22px;
+    letter-spacing:-1px;
+}
+
+.learning-card p{
+    color:#999;
+    font-size:12px;
+    line-height:1.8;
+    margin-top:18px;
+}
+
+.learning-card::after{
+    content:"↗";
+    position:absolute;
+    right:25px;
+    top:25px;
+    color:var(--red);
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+    border-bottom:1px solid var(--line);
+}
+
+.skill-cloud{
+    margin-top:70px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+}
+
+.skill{
+    padding:25px 35px;
+    border:1px solid var(--line);
+    margin:-1px 0 0 -1px;
+    font-family:"DM Mono";
+    font-size:12px;
+    transition:.3s;
+}
+
+.skill:hover{
+    background:var(--red);
+    color:white;
+    border-color:var(--red);
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+    border-bottom:1px solid var(--line);
+}
+
+.project-list{
+    margin-top:70px;
+}
+
+.project{
+    display:grid;
+    grid-template-columns:80px 1.1fr .9fr 100px;
+    align-items:center;
+    gap:30px;
+    padding:35px 0;
+    border-top:1px solid var(--line);
+    transition:.35s;
+}
+
+.project:hover{
+    padding-left:20px;
+    background:rgba(0,0,0,.025);
+}
+
+.project-number{
+    font-family:"DM Mono";
+    font-size:11px;
+    color:var(--red);
+}
+
+.project h3{
+    font-size:27px;
+    letter-spacing:-1px;
+}
+
+.project-type{
+    font-family:"DM Mono";
+    font-size:10px;
+    color:#777;
+    line-height:1.8;
+}
+
+.project-arrow{
+    font-size:30px;
+    text-align:right;
+}
+
+/* =========================
+   SPORTS
+========================= */
+
+.sports{
+    background:#d8d5ca;
+    position:relative;
+    overflow:hidden;
+}
+
+.sports::before{
+    content:"SPORT";
+    position:absolute;
+    font-size:25vw;
+    font-weight:900;
+    color:rgba(0,0,0,.035);
+    right:-50px;
+    top:100px;
+    pointer-events:none;
+}
+
+.sports-top{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+}
+
+.sports-intro{
+    font-size:clamp(30px,4vw,60px);
+    font-weight:800;
+    letter-spacing:-3px;
+    line-height:.95;
+}
+
+.sports-intro em{
+    font-family:"Playfair Display";
+    color:var(--red);
+}
+
+.sports-text{
+    color:#555;
+    line-height:1.9;
+    font-size:14px;
+    max-width:550px;
+}
+
+.sports-grid{
+    margin-top:90px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.sport-box{
+    min-height:300px;
+    background:var(--paper);
+    padding:30px;
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+}
+
+.sport-icon{
+    font-size:55px;
+}
+
+.sport-box h3{
+    position:absolute;
+    bottom:55px;
+    font-size:26px;
+}
+
+.sport-box p{
+    position:absolute;
+    bottom:25px;
+    font-family:"DM Mono";
+    font-size:9px;
+    color:#777;
+}
+
+.sport-orbit{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border:1px solid #bbb;
+    border-radius:50%;
+    right:-50px;
+    top:-50px;
+}
+
+/* =========================
+   INTERNSHIP
+========================= */
+
+.internship{
+    background:var(--red);
+    color:white;
+}
+
+.internship-wrap{
+    display:grid;
+    grid-template-columns:.7fr 1.3fr;
+    gap:80px;
+    align-items:end;
+}
+
+.internship-hours{
+    font-size:clamp(100px,15vw,230px);
+    font-weight:900;
+    letter-spacing:-15px;
+    line-height:.7;
+}
+
+.internship-hours small{
+    display:block;
+    font-family:"DM Mono";
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:35px;
+}
+
+.internship-content h3{
+    font-family:"Playfair Display";
+    font-size:clamp(35px,5vw,70px);
+    line-height:1;
+}
+
+.internship-content p{
+    margin-top:30px;
+    max-width:650px;
+    font-size:14px;
+    line-height:1.9;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+}
+
+.contact-inner{
+    width:100%;
+}
+
+.contact-title{
+    font-size:clamp(65px,12vw,180px);
+    font-weight:900;
+    line-height:.78;
+    letter-spacing:-10px;
+}
+
+.contact-title em{
+    color:var(--red);
+    font-family:"Playfair Display";
+    font-weight:600;
+}
+
+.contact-desc{
+    max-width:550px;
+    margin-top:50px;
+    color:#555;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.contact-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+}
+
+.contact-item{
+    padding:25px 20px 0 0;
+    border-right:1px solid var(--line);
+    margin-right:20px;
+}
+
+.contact-item small{
+    font-family:"DM Mono";
+    font-size:9px;
+    color:#777;
+}
+
+.contact-item p{
+    margin-top:12px;
+    font-size:12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#111;
+    color:#aaa;
+    padding:25px 5%;
+    display:flex;
+    justify-content:space-between;
+    font-family:"DM Mono";
+    font-size:9px;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        background:var(--paper);
+        border-bottom:1px solid var(--line);
+        padding:25px 5%;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .nav-status{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        min-height:auto;
+        padding-top:50px;
+    }
+
+    .hero-title{
+        margin-top:50px;
+    }
+
+    .hero-title h1{
+        letter-spacing:-6px;
+    }
+
+    .hero-right{
+        border-left:0;
+        padding-left:0;
+    }
+
+    .profile-art{
+        min-height:350px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .about-content{
+        border-left:0;
+        border-top:1px solid var(--line);
+        padding:40px 0 0;
+    }
+
+    .learning-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .sports-top{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .sports-grid{
+        grid-template-columns:1fr;
+    }
+
+    .internship-wrap{
+        grid-template-columns:1fr;
+        gap:70px;
+    }
+
+    .project{
+        grid-template-columns:50px 1fr 40px;
+    }
+
+    .project-type{
+        display:none;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+    }
+
+}
+
+@media(max-width:550px){
+
+    nav{
+        height:70px;
+    }
+
+    .ticker{
+        height:32px;
+    }
+
+    section{
+        padding:80px 5%;
+    }
+
+    .hero{
+        padding-top:40px;
+    }
+
+    .hero-title h1{
+        font-size:58px;
+        letter-spacing:-4px;
+    }
+
+    .hero-title h1 em{
+        letter-spacing:-4px;
+    }
+
+    .hero-bottom{
+        grid-template-columns:1fr;
+    }
+
+    .profile-art{
+        min-height:300px;
+    }
+
+    .art-number{
+        font-size:60px;
+    }
+
+    .section-heading{
+        letter-spacing:-4px;
+    }
+
+    .info-row{
+        grid-template-columns:120px 1fr;
+    }
+
+    .learning-grid{
+        grid-template-columns:1fr;
+    }
+
+    .learning-card{
+        min-height:230px;
+    }
+
+    .learning-card h3{
+        margin-top:50px;
+    }
+
+    .project{
+        grid-template-columns:35px 1fr 30px;
+        gap:15px;
+        padding:28px 0;
+    }
+
+    .project h3{
+        font-size:20px;
+    }
+
+    .contact-title{
+        font-size:65px;
+        letter-spacing:-5px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOADER
+========================= -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-inner">
+
+        <div class="loader-top">
+            <span>AK / DIGITAL JOURNAL</span>
+            <span id="loadPercent">00%</span>
+        </div>
+
+        <div class="loader-line">
+            <div class="loader-bar"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     NAV
+========================= -->
+
+<nav>
+
+    <div class="brand">
+        AK<span>●</span>2026
+    </div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="#about">ABOUT</a>
+        <a href="#learning">LEARNING</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#sports">SPORTS</a>
+        <a href="#contact">CONTACT</a>
+
+    </div>
+
+    <div class="nav-status">
+        <span class="dot"></span>
+        AVAILABLE / LEARNING
+    </div>
+
+    <div class="menu" id="menu">
+        ☰
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     TICKER
+========================= -->
+
+<div class="ticker">
+
+    <div class="ticker-track">
+
+        <div class="ticker-item">
+            <b>01</b> ENGLISH MAJOR
+        </div>
+
+        <div class="ticker-item">
+            <b>02</b> GENERATIVE AI
+        </div>
+
+        <div class="ticker-item">
+            <b>03</b> FRONTEND DEVELOPMENT
+        </div>
+
+        <div class="ticker-item">
+            <b>04</b> SPORTS LIFE
+        </div>
+
+        <div class="ticker-item">
+            <b>05</b> CREATIVE EXPERIMENTS
+        </div>
+
+        <div class="ticker-item">
+            <b>01</b> ENGLISH MAJOR
+        </div>
+
+        <div class="ticker-item">
+            <b>02</b> GENERATIVE AI
+        </div>
+
+        <div class="ticker-item">
+            <b>03</b> FRONTEND DEVELOPMENT
+        </div>
+
+        <div class="ticker-item">
+            <b>04</b> SPORTS LIFE
+        </div>
+
+        <div class="ticker-item">
+            <b>05</b> CREATIVE EXPERIMENTS
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+
+    <div class="hero-left reveal">
+
+        <div class="issue">
+            PERSONAL DIGITAL JOURNAL / ISSUE 03 / 2026
+        </div>
+
+        <div class="hero-title">
+
+            <div class="small">
+                B.A. ENGLISH HONOURS / 2ND YEAR
+            </div>
+
+            <h1>
+                ANIKET<br>
+                <em>KARMAKAR.</em>
+            </h1>
+
+        </div>
+
+        <div class="hero-bottom">
+
+            <p class="hero-description">
+                English Major student exploring Generative AI,
+                frontend development, digital design and creative
+                experimentation — while keeping sports and active
+                living part of the journey.
+            </p>
+
+            <div class="hero-meta">
+
+                BASE / SURYA SEN MAHAVIDYALAYA<br>
+                SUBJECT / ENGLISH MAJOR<br>
+                SEMESTER / 03<br>
+                YEAR / 02<br>
+                STATUS / LEARNING + BUILDING
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right reveal">
+
+        <div class="profile-art">
+
+            <div class="art-circle"></div>
+            <div class="art-cross"></div>
+            <div class="art-cross2"></div>
+
+            <div class="art-number">
+                03
+            </div>
+
+        </div>
+
+        <div class="hero-side-info">
+
+            <div>
+                <small>COURSE</small>
+                <b>B.A. English Honours</b>
+            </div>
+
+            <div>
+                <small>COLLEGE</small>
+                <b>Surya Sen Mahavidyalaya</b>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about" id="about">
+
+    <div class="reveal">
+
+        <div class="section-label">
+            01 / ABOUT
+        </div>
+
+        <h2 class="section-heading">
+            WHO<br>
+            <em>I AM.</em>
+        </h2>
+
+    </div>
+
+
+    <div class="about-content reveal">
+
+      
